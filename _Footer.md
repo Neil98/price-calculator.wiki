@@ -5,5 +5,5 @@
 
 # Others
 - Limitations
-- Further improvements
+- [Further improvements](https://github.com/Neil98/price-calculator/wiki/Further-Improvements)
 - How to run
