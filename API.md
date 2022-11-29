@@ -1,0 +1,4 @@
+The API offers two endpoints:
+![image](https://user-images.githubusercontent.com/23082074/204637083-51ee6b8b-2fd8-479e-84d6-21b0cfa17e1c.png)
+
+The `/Price` route is called by the frontend to get a price calculation based on the client's input, while the `/PersistedData`, which is meant for back-office use only, gets all the requests the clients ever made. 
