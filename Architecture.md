@@ -1,25 +1,26 @@
 # Application layer
 The application layer contains three services. 
-- A [DateService](https://github.com/Neil98/price-calculator/blob/main/backend/application/backend.application/DateService.cs) responsible which abstracts the retrieval of the date (for better testability).
+- A [DateService](https://github.com/Neil98/price-calculator/blob/main/backend/application/backend.application/DateService.cs) which abstracts the retrieval of the date (for better testability).
 - A [PersistedDataService](https://github.com/Neil98/price-calculator/blob/main/backend/application/backend.application/PersistedDataService.cs) responsible for calling repository methods to save and get data from the database.
-- A [PriceService](https://github.com/Neil98/price-calculator/blob/main/backend/application/backend.application/PriceService.cs), which gets the prices from all the configured partners, and returns the cheapest one. 
+- A [PriceService](https://github.com/Neil98/price-calculator/blob/main/backend/application/backend.application/PriceService.cs) which gets the prices from all the configured partners, and returns the cheapest one. 
 
 # Partners
-Partner code is maintained in a separate class library [`backend.partners`](https://github.com/Neil98/price-calculator/tree/main/backend/partners). A partner implements the following interface. But the Partner class itself is responsible only for mapping contract objects to domain objects. It then delegates the business logic to the domain layer. 
-```c
+Partner code is maintained in a separate class library [`backend.partners`](https://github.com/Neil98/price-calculator/tree/main/backend/partners). A partner implements the following interface. 
+```
 	public interface IPartner
 	{
 		ValidationResult Validate(PriceRequest priceRequest);
 		decimal Calculate(PriceRequest priceRequest);
 	}
 ```
+But the Partner class itself is responsible only for mapping contract objects to domain objects. It then delegates the business logic to the domain layer. 
 
 Apart from the Partner implementation, a [PartnerFactory](https://github.com/Neil98/price-calculator/blob/main/backend/partners/backend.partners/PartnerFactory.cs) is also implemented. This is not used at runtime per se, it is only invoked at service registration before the application starts. This returns three instances of the `Partner` class, each having different validation and calculation parameters. 
 
 # Domain
 The domain layer holds the crux of the application. It's where the validation of requests and calculation of prices take place. These are separated into two class libraries ([`backend.domain.calculation`](https://github.com/Neil98/price-calculator/tree/main/backend/domain/backend.domain.calculation), [`backend.domain.validation`](https://github.com/Neil98/price-calculator/tree/main/backend/domain/backend.domain.validation)), with a common [`backend.domain`](https://github.com/Neil98/price-calculator/tree/main/backend/domain/backend.domain) holding shared classes.
 
-The validation and calculation parameters of partners are represented by `Ranges`, depicted in the illustration below:
+The validation and calculation parameters of partners are represented by `Ranges` and `Limits`, depicted in the illustration below:
 <img src="https://user-images.githubusercontent.com/23082074/204646928-fbb7bb17-3e5d-43b9-b83d-c5fab64e6772.png" width="750">
 
 ## Calculation
@@ -45,4 +46,8 @@ The infrastructure layer holds the definition of the entities' being saved in th
 
 
 # Unit Tests
-By injecting dependencies via the constructor it was ensure that the code is testable as much as possible. `Moq` is used to mock the dependencies we're not concerned about in any given test. While `ExcludeFromCodeCoverageAttribute` was used for classes such as contract and repository classes
+By injecting dependencies via the constructor it was ensure that the code is testable as much as possible. `Moq` is used to mock the dependencies we're not concerned about in any given test. While classes such as contract and repository classes which have nothing to test, were decorated with the `ExcludeFromCodeCoverageAttribute`.
+
+Coverage:
+
+![image](https://user-images.githubusercontent.com/23082074/204653966-21786303-00bf-40f7-b862-0e4e75af087e.png)
