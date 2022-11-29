@@ -1,5 +1,5 @@
 # Technical documentation
-- Backend
+- [Backend](https://github.com/Neil98/price-calculator/wiki/Backend)
 - Frontend
 
 # Limitations and Further improvements
