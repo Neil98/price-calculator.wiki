@@ -5,4 +5,4 @@ The `/Price` route is called by the frontend to get a price calculation based on
 
 The controllers are not responsible for much. They simply invoke service method/s and return the correct API response based on the calls' return values.
 
-The business logic is further documented in the Architecture page.
+The business logic is further documented in the [Architecture page](https://github.com/Neil98/price-calculator/wiki/Architecture).
