@@ -44,6 +44,7 @@ The validation utilises the same concepts. It reuses the `Range` class, wherein 
 # Infrastructure
 The infrastructure layer holds the definition of the entities' being saved in the database, and utilises `Entity Framework` to abstract data access. Apart from the basic EF setup, a repository class is added to act as a further abstraction from EF for the application layer.
 
+`SQLite` is currently used as the underlying database technology, since this project is not intended to be deployed on any complex platforms, and is only used for experimenting, showcasing and gaining knowledge. If the need arises for a more scalable database technology, it would be easy to exchange for another one via different Entity Framework packages.
 
 # Unit Tests
 By injecting dependencies via the constructor it was ensure that the code is testable as much as possible. `Moq` is used to mock the dependencies we're not concerned about in any given test. While classes such as contract and repository classes which have nothing to test, were decorated with the `ExcludeFromCodeCoverageAttribute`.
