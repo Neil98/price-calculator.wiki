@@ -1,7 +1,0 @@
-# Technical documentation
-- [Backend](https://github.com/Neil98/price-calculator/wiki/Backend)
-- Frontend
-
-# Limitations and Further improvements
-
-# How to run
