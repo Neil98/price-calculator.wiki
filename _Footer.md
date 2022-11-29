@@ -6,4 +6,4 @@
 
 # Others
 - [Further improvements](https://github.com/Neil98/price-calculator/wiki/Further-Improvements)
-- How to run
+- [How to run](https://github.com/Neil98/price-calculator/wiki/How-to-Run)
