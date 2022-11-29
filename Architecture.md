@@ -3,8 +3,6 @@ The application layer contains three services.
 - A [DateService](https://github.com/Neil98/price-calculator/blob/main/backend/application/backend.application/DateService.cs) responsible which abstracts the retrieval of the date (for better testability).
 - A [PersistedDataService](https://github.com/Neil98/price-calculator/blob/main/backend/application/backend.application/PersistedDataService.cs) responsible for calling repository methods to save and get data from the database.
 - A [PriceService](https://github.com/Neil98/price-calculator/blob/main/backend/application/backend.application/PriceService.cs), which gets the prices from all the configured partners, and returns the cheapest one. 
-- contracts
-- mappers
 
 # Partners
 Partner code is maintained in a separate class library [`backend.partners`](https://github.com/Neil98/price-calculator/tree/main/backend/partners). A partner implements the following interface. But the Partner class itself is responsible only for mapping contract objects to domain objects. It then delegates the business logic to the domain layer. 
@@ -43,7 +41,7 @@ Extending this, a [`CalculationLogicWithExtraRate`](https://github.com/Neil98/pr
 The validation utilises the same concepts. It reuses the `Range` class, wherein a [`RequestValidator`](https://github.com/Neil98/price-calculator/blob/main/backend/domain/backend.domain.validation/RequestValidator.cs) would have two ranges (weight and volume), and the validator simply checks that a request falls within both.
 
 # Infrastructure
-The infrastructure layer holds the entities classes being saved in the database, and utilises Entity Framework to abstract data access. Apart from the basic EF setup, a repository class is added to act as a further abstraction from EF for the application layer.
+The infrastructure layer holds the definition of the entities' being saved in the database, and utilises `Entity Framework` to abstract data access. Apart from the basic EF setup, a repository class is added to act as a further abstraction from EF for the application layer.
 
 
 # Unit Tests
