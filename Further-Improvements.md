@@ -1,0 +1,1 @@
+1. The `/PersistedData` endpoint can be secured such that requests from the Frontend cannot be made to it, given that it is only meant for back-office use. [_Microsoft documentation on how to do this_](https://learn.microsoft.com/en-us/aspnet/core/security/cors?view=aspnetcore-7.0#enable-cors-with-endpoint-routing)
