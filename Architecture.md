@@ -17,6 +17,9 @@ But the Partner class itself is responsible only for mapping contract objects to
 
 Apart from the Partner implementation, a [PartnerFactory](https://github.com/Neil98/price-calculator/blob/main/backend/partners/backend.partners/PartnerFactory.cs) is also implemented. This is not used at runtime per se, it is only invoked at service registration before the application starts. This returns three instances of the `Partner` class, each having different validation and calculation parameters. 
 
+## Adding a Partner
+Adding a new partner is as simple as adding a new factory method in the [`PartnerFactory`](https://github.com/Neil98/price-calculator/blob/main/backend/partners/backend.partners/PartnerFactory.cs) and [registering it the service collection](https://github.com/Neil98/price-calculator/blob/426eddbeb26e8aa3011f10cbd214506d17575e75/backend/partners/backend.partners/ServiceCollectionExtensions.cs#L14).
+
 # Domain
 The domain layer holds the crux of the application. It's where the validation of requests and calculation of prices take place. These are separated into two class libraries ([`backend.domain.calculation`](https://github.com/Neil98/price-calculator/tree/main/backend/domain/backend.domain.calculation), [`backend.domain.validation`](https://github.com/Neil98/price-calculator/tree/main/backend/domain/backend.domain.validation)), with a common [`backend.domain`](https://github.com/Neil98/price-calculator/tree/main/backend/domain/backend.domain) holding shared classes.
 
